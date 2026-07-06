@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Text Snacker",
+  "version": "1.0",
+  "description": "Highlight and summarize text on webpages.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "contextMenus",
+    "scripting"
+  ],
+  "action": {
+    "default_icon": "icons/white-icon.png",
+    "theme_icons": [
+      {
+        "size": 16,
+        "light": "icons/black-icon.png",
+        "dark": "icons/white-icon.png"
+      },
+      {
+        "size": 32,
+        "light": "icons/black-icon.png",
+        "dark": "icons/white-icon.png"
+      },
+      {
+        "size": 48,
+        "light": "icons/black-icon.png",
+        "dark": "icons/white-icon.png"
+      },
+      {
+        "size": 128,
+        "light": "icons/black-icon.png",
+        "dark": "icons/white-icon.png"
+      }
+    ],
+    "default_title": "Text Snacker",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/marked.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "icons/black-icon.png",
+    "32": "icons/black-icon.png",
+    "48": "icons/black-icon.png",
+    "128": "icons/black-icon.png"
+  }
+}
